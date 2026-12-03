@@ -1,4 +1,3 @@
-
 MAX = 100
 ARCHIVO_DATOS = "citas.txt"
 
@@ -7,15 +6,36 @@ ARCHIVO_DATOS = "citas.txt"
 # CLASE CITA MEDICA (ENCAPSULAMIENTO)
 # ==========================================
 
+class Persona:
+
+    def __init__(self, nombre, dni):
+        self.__nombre = nombre
+        self.__dni = dni
+
+    def obtener_nombre(self):
+        return self.__nombre
+
+    def obtener_dni(self):
+        return self.__dni
+
+
+class Paciente(Persona):  # Paciente hereda de Persona
+
+    def __init__(self, nombre, dni, telefono):
+        super().__init__(nombre, dni)
+        self.__telefono = telefono
+
+    def obtener_telefono(self):
+        return self.__telefono
+
+
 class CitaMedica:
 
     def __init__(self, paciente, dni, telefono, especialidad,
                  fecha, codigo, estado="Pendiente"):
 
         # Atributos privados
-        self.__paciente = paciente
-        self.__dni = dni
-        self.__telefono = telefono
+        self.__paciente = Paciente(paciente, dni, telefono)
         self.__especialidad = especialidad
         self.__fecha = fecha
         self.__codigo = codigo
@@ -24,13 +44,13 @@ class CitaMedica:
     # Metodos para consultar atributos privados
 
     def obtener_paciente(self):
-        return self.__paciente
+        return self.__paciente.obtener_nombre()
 
     def obtener_dni(self):
-        return self.__dni
+        return self.__paciente.obtener_dni()
 
     def obtener_telefono(self):
-        return self.__telefono
+        return self.__paciente.obtener_telefono()
 
     def obtener_especialidad(self):
         return self.__especialidad
@@ -53,9 +73,9 @@ class CitaMedica:
 
     def mostrar_datos(self):
         print("------------------------------------------")
-        print("Paciente       :", self.__paciente)
-        print("DNI            :", self.__dni)
-        print("Telefono       :", self.__telefono)
+        print("Paciente       :", self.obtener_paciente())
+        print("DNI            :", self.obtener_dni())
+        print("Telefono       :", self.obtener_telefono())
         print("Especialidad   :", self.__especialidad)
         print("Fecha de cita  :", self.__fecha)
         print("Codigo de cita :", self.__codigo)
